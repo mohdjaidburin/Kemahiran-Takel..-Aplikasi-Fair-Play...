@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rampas Bola, Jaga Kawan | Panduan Guru (Reka Bentuk B)</title>
+  <!-- Memuatkan Tailwind CSS untuk reka bentuk responsif mesra telefon -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuatkan fon Inter untuk keterbacaan maksimum -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Gaya asas Reka Bentuk B (Tema Stadium Gelap) */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Tekstur halus latar belakang stadium */
+    .stadium-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(217, 249, 157, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(239, 68, 68, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.06) 0%, transparent 45%);
+    }
+
+    /* Kad perbandingan Reka Bentuk B */
+    .card-danger {
+      background: linear-gradient(180deg, #450a0a 0%, #7f1d1d 100%);
+      border: 1.5px solid #ef4444;
+    }
+
+    .card-safe {
+      background: linear-gradient(180deg, #052e16 0%, #14532d 100%);
+      border: 1.5px solid #22c55e;
+    }
+
+    /* Animasi modal */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPop 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen stadium-bg flex flex-col justify-between">
+
+  <!-- Bekas Utama (Mobile-first, kemas & berpusat) -->
+  <div class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-10 flex-1 flex flex-col">
+
+    <!-- 1. HEADER REKA BENTUK B -->
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded border mb-4" style="color: #d9f99d; border-color: rgba(217, 249, 157, 0.4); background-color: rgba(217, 249, 157, 0.07);">
+        <span class="w-2 h-2 rounded-full bg-[#d9f99d] animate-pulse"></span>
+        <span class="text-xs font-bold uppercase tracking-widest">Fair Play Dalam Sukan</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-none text-white mb-3">
+        Rampas Bola,<br>
+        <span style="color: #d9f99d;">Jaga Kawan</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-300 max-w-md mx-auto leading-relaxed">
+        Pengajaran Kemahiran Takel Dalam Sukan Bola Sepak bagi Guru untuk membimbing murid bermain dengan selamat.
+      </p>
+    </header>
+
+    <!-- 2. GRID PERBANDINGAN DUA LAJUR (DENGAN GAMBAR REALISTIK) -->
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Perbandingan Aksi Takel</h2>
+        <span class="text-xs text-[#d9f99d] font-medium">Tekan gambar untuk info</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- KAD 1: TAKEL BAHAYA (DENGAN FOTO) -->
+        <button type="button" onclick="openDetailModal('danger')" class="card-danger rounded-2xl overflow-hidden text-left shadow-xl transition-transform active:scale-[0.98] hover:shadow-red-900/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 group">
+          <!-- Ruang Gambar Realistik -->
+          <div class="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80"
+              alt="Situasi terjahan bola sepak berisiko dan berbahaya di padang"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/7f1d1d/ffffff?text=Foto+Takel+Bahaya';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[#450a0a] via-transparent to-black/30"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+              Elakkan
+            </span>
+          </div>
+
+          <!-- Penerangan Ringkas Kad -->
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-lg font-extrabold text-white">Takel Bahaya</h3>
+              <span class="text-xs font-bold text-red-300 group-hover:translate-x-0.5 transition-transform">Lihat →</span>
+            </div>
+            <p class="text-xs sm:text-sm text-red-100/90 leading-relaxed">
+              Terjahan dari belakang, kaki tinggi, dan terjahan lewat ke kaki lawan.
+            </p>
+          </div>
+        </button>
+
+        <!-- KAD 2: TAKEL SELAMAT (DENGAN FOTO) -->
+        <button type="button" onclick="openDetailModal('safe')" class="card-safe rounded-2xl overflow-hidden text-left shadow-xl transition-transform active:scale-[0.98] hover:shadow-emerald-900/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 group">
+          <!-- Ruang Gambar Realistik -->
+          <div class="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80"
+              alt="Pemain bola sepak merampas bola dengan teknik selamat dan terkawal"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/14532d/ffffff?text=Foto+Takel+Selamat';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[#052e16] via-transparent to-black/30"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+              Disyorkan
+            </span>
+          </div>
+
+          <!-- Penerangan Ringkas Kad -->
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-lg font-extrabold text-white">Takel Selamat</h3>
+              <span class="text-xs font-bold text-emerald-300 group-hover:translate-x-0.5 transition-transform">Lihat →</span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+              Kawal badan, mata fokus pada bola, dan rampas dengan bersih.
+            </p>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- 3. SEPANDUK FAIR PLAY (BOLEH DIKLIK UNTUK INFO LANJUT) -->
+    <button type="button" onclick="openDetailModal('happy')" class="w-full text-left rounded-r-2xl p-4 sm:p-5 mb-5 transition-all hover:bg-white/15 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9f99d]" style="background-color: rgba(255, 255, 255, 0.08); border-left: 5px solid #d9f99d;">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white mb-1">
+            Bermain dengan gembira dan selamat.
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Utamakan keselamatan rakan sepasukan dan pihak lawan setiap masa.
+          </p>
+        </div>
+        <span class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap" style="background-color: rgba(217, 249, 157, 0.15); color: #d9f99d;">
+          Info →
+        </span>
+      </div>
+    </button>
+
+    <!-- 3B. PENERANGAN FAIR PLAY & NILAI AFEKTIF DALAM TAKEL SELAMAT -->
+    <section class="mb-7 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-4 sm:p-5 shadow-lg">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#d9f99d]"></span>
+        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#d9f99d]">
+          Fair Play &amp; Nilai Afektif Dalam Takel Selamat
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+        <strong class="text-white">Fair Play</strong> bukan sekadar mematuhi undang-undang permainan, tetapi melibatkan penghayatan <strong class="text-white">nilai afektif</strong> (sikap, emosi, dan empati) semasa membuat keputusan untuk merampas bola dengan selamat.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-xl p-3.5 bg-slate-800/70 border border-slate-700/70">
+          <h3 class="text-xs sm:text-sm font-bold text-white mb-1">Empati &amp; Prihatin</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Memahami bahawa keselamatan kawan lebih bernilai daripada sebarang gol atau kemenangan.
+          </p>
+        </div>
+        <div class="rounded-xl p-3.5 bg-slate-800/70 border border-slate-700/70">
+          <h3 class="text-xs sm:text-sm font-bold text-white mb-1">Kawalan Emosi</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Kekal tenang walaupun tertekan atau ketinggalan, supaya tidak bertindak kasar atau membalas dendam.
+          </p>
+        </div>
+        <div class="rounded-xl p-3.5 bg-slate-800/70 border border-slate-700/70">
+          <h3 class="text-xs sm:text-sm font-bold text-white mb-1">Rasa Hormat</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Menghargai pihak lawan sebagai rakan permainan dan segera menghulurkan tangan jika tersentuh.
+          </p>
+        </div>
+        <div class="rounded-xl p-3.5 bg-slate-800/70 border border-slate-700/70">
+          <h3 class="text-xs sm:text-sm font-bold text-white mb-1">Tanggungjawab Kendiri</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Sedar akan risiko setiap tindakan kaki dan memilih teknik takel yang bersih serta terkawal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUTANG UTAMA: "Takel yang selamat" -->
+    <div class="mt-auto sticky bottom-4 z-30">
+      <button type="button" onclick="openMainGuideModal()" class="w-full py-4 sm:py-5 px-6 rounded-xl font-black uppercase tracking-wider text-sm sm:text-base shadow-2xl transition-transform active:scale-[0.98] hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-lime-300/60" style="background-color: #d9f99d; color: #0f172a;">
+        Takel yang selamat
+      </button>
+      <p class="text-center text-[11px] text-slate-400 mt-2">
+        Buka latihan ansur maju padang &amp; kuiz situasi interaktif
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Footer Ringkas -->
+  <footer class="w-full text-center py-4 px-4 text-xs text-slate-500 border-t border-slate-800 bg-slate-950/60">
+    <p><strong class="text-slate-300">Rampas Bola, Jaga Kawan</strong> &bull; Panduan Guru Fair Play Bola Sepak</p>
+  </footer>
+
+  <!-- ========================================================
+       MODAL 1: PERINCIAN KAD (TAKEL BAHAYA / SELAMAT / GEMBIRA)
+       ======================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-animate w-full max-w-lg rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl flex flex-col max-h-[88vh]">
+      <div id="detail-header" class="p-5 flex items-center justify-between border-b border-slate-800">
+        <h2 id="detail-title" class="text-xl font-black text-white">Tajuk</h2>
+        <button type="button" onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-body" class="p-5 overflow-y-auto text-sm text-slate-200 space-y-3 leading-relaxed">
+        <!-- Kandungan dinamik dijana oleh JavaScript -->
+      </div>
+      <div class="p-4 border-t border-slate-800 bg-slate-950/50">
+        <button type="button" onclick="closeDetailModal()" class="w-full py-3 rounded-xl font-bold text-sm text-slate-900" style="background-color: #d9f99d;">
+          Tutup Penerangan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: PANDUAN ANSUR MAJU & KUIZ SITUASI INTERAKTIF
+       ======================================================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-animate w-full max-w-xl max-h-[90vh] rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Header Modal -->
+      <div class="px-5 py-4 flex items-center justify-between border-b border-slate-800 bg-slate-950/60">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest" style="color: #d9f99d;">Modul Praktikal Guru</span>
+          <h2 id="guide-modal-title" class="text-lg sm:text-xl font-black text-white">Panduan Takel yang Selamat</h2>
+        </div>
+        <button type="button" onclick="closeMainGuideModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Tutup modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tab Navigasi Modal -->
+      <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/40">
+        <button type="button" id="tab-btn-steps" onclick="switchModalTab('steps')" class="py-3 text-xs sm:text-sm font-bold border-b-2 border-[#d9f99d] text-[#d9f99d] transition-colors">
+          Latihan Ansur Maju
+        </button>
+        <button type="button" id="tab-btn-quiz" onclick="switchModalTab('quiz')" class="py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+          Kuiz Situasi (4 Soalan)
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: LATIHAN ANSUR MAJU -->
+        <div id="tab-content-steps" class="space-y-3.5">
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Gunakan 3 langkah latihan padang ini sebelum murid bermain dalam perlawanan kecil:
+          </p>
+
+          <div class="rounded-xl p-4 bg-slate-800/80 border border-slate-700">
+            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#d9f99d] text-slate-900 mb-2">Langkah 1</span>
+            <h3 class="text-sm font-bold text-white mb-1">Posisi Sedia (Tanpa Bola)</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Murid berdiri dengan lutut dibengkokkan, kaki dibuka seluas bahu, dan badan seimbang untuk bertukar arah secara terkawal.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-slate-800/80 border border-slate-700">
+            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500 text-slate-950 mb-2">Langkah 2</span>
+            <h3 class="text-sm font-bold text-white mb-1">Takel Statik Berpasangan</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Letakkan satu bola di tengah. Kedua-dua murid menyentuh bola dengan <strong>bahagian dalam kaki</strong> secara perlahan tanpa menyentuh kaki kawan.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-slate-800/80 border border-slate-700">
+            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-sky-400 text-slate-950 mb-2">Langkah 3</span>
+            <h3 class="text-sm font-bold text-white mb-1">1 lawan 1 Bergerak Perlahan</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Seorang menggelecek perlahan, seorang lagi merampas apabila bola di hadapan tanpa gelongsoran (<em>sliding tackle</em>).
+            </p>
+          </div>
+
+          <button type="button" onclick="switchModalTab('quiz')" class="w-full py-3.5 rounded-xl font-black uppercase tracking-wide text-sm text-slate-900 transition-transform active:scale-[0.98]" style="background-color: #d9f99d;">
+            Mula Kuiz Situasi →
+          </button>
+        </div>
+
+        <!-- TAB 2: KUIZ SITUASI -->
+        <div id="tab-content-quiz" class="hidden">
+          <div id="quiz-active-area" class="space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+              <span id="quiz-progress">Soalan 1 daripada 4</span>
+              <span id="quiz-score-badge" class="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700">Skor: 0</span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 25%; background-color: #d9f99d;"></div>
+            </div>
+
+            <div class="rounded-xl p-5 bg-slate-800/90 border border-slate-700 text-center">
+              <p id="quiz-question" class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                Memuatkan soalan...
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3" id="quiz-options">
+              <button type="button" onclick="answerQuiz('selamat')" class="py-3.5 px-4 rounded-xl border-2 border-emerald-500 bg-emerald-950/70 text-emerald-200 font-extrabold text-sm hover:bg-emerald-900 active:scale-95 transition-all">
+                Selamat
+              </button>
+              <button type="button" onclick="answerQuiz('bahaya')" class="py-3.5 px-4 rounded-xl border-2 border-red-500 bg-red-950/70 text-red-200 font-extrabold text-sm hover:bg-red-900 active:scale-95 transition-all">
+                Bahaya
+              </button>
+            </div>
+
+            <div id="quiz-feedback" class="hidden rounded-xl p-4 text-xs sm:text-sm leading-relaxed border"></div>
+
+            <button type="button" id="quiz-next-btn" onclick="nextQuestion()" class="hidden w-full py-3.5 rounded-xl font-bold text-sm text-slate-900" style="background-color: #d9f99d;">
+              Soalan Seterusnya →
+            </button>
+          </div>
+
+          <div id="quiz-result-area" class="hidden text-center py-6 space-y-4">
+            <h3 class="text-2xl font-black text-white">Sesi Kuiz Tamat!</h3>
+            <p id="quiz-final-score" class="text-lg font-extrabold" style="color: #d9f99d;">Skor Anda: 4 / 4</p>
+            <p id="quiz-final-message" class="text-sm text-slate-300 max-w-sm mx-auto leading-relaxed"></p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="button" onclick="restartQuiz()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border border-slate-600 text-slate-200 hover:bg-slate-800">
+                Ulang Kuiz
+              </button>
+              <button type="button" onclick="closeMainGuideModal()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm text-slate-900" style="background-color: #d9f99d;">
+                Selesai
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Skrip Interaktif -->
+  <script>
+    // Data Penerangan Terperinci untuk setiap kad Reka Bentuk B
+    const cardDetails = {
+      danger: {
+        title: 'Takel Bahaya (Wajib Dielakkan)',
+        headerClass: 'bg-red-950/90',
+        html: `
+          <p class="text-red-200 font-semibold">Hentikan permainan serta-merta jika guru melihat mana-mana aksi berikut:</p>
+          <ul class="space-y-2.5 list-disc pl-5 text-slate-200">
+            <li><strong>Terjahan dari belakang:</strong> Lawan tidak nampak kedatangan pemain, sangat berisiko mencederakan buku lali dan tumit.</li>
+            <li><strong>Kaki tinggi (studs ke atas):</strong> Mendedahkan tapak kasut ke arah tulang kering atau lutut rakan.</li>
+            <li><strong>Terjahan lewat ke kaki lawan:</strong> Bola sudah terlepas tetapi terjahan laju tetap diteruskan.</li>
+            <li><strong>Risiko hukuman &amp; kecederaan:</strong> Boleh menyebabkan terseliuh teruk, patah kaki, dan dikenakan kad merah.</li>
+          </ul>
+        `
+      },
+      safe: {
+        title: 'Takel Selamat (Teknik Betul)',
+        headerClass: 'bg-emerald-950/90',
+        html: `
+          <p class="text-emerald-200 font-semibold">Pastikan murid sentiasa memandang bola dahulu, bukan kaki lawan:</p>
+          <ul class="space-y-2.5 list-disc pl-5 text-slate-200">
+            <li><strong>Sasarkan bola dahulu:</strong> Rampas bola dengan bersih menggunakan bahagian dalam kaki (<em>block tackle</em>).</li>
+            <li><strong>Kawal keseimbangan badan:</strong> Rendahkan pusat graviti dan bengkokkan lutut supaya mudah mengawal arah.</li>
+            <li><strong>Laga bahu terkawal:</strong> Gunakan sentuhan bahu ke bahu secara lembut semasa berlari seiring, jangan menolak dengan tangan.</li>
+            <li><strong>Elakkan sentuhan berbahaya:</strong> Jangan sesekali menghentam buku lali atau lutut rakan.</li>
+          </ul>
+        `
+      },
+      happy: {
+        title: 'Bermain dengan gembira dan selamat.',
+        headerClass: 'bg-slate-800',
+        html: `
+          <p class="text-[#d9f99d] font-semibold">Konsep Fair Play &amp; Nilai Afektif dalam Takel Selamat:</p>
+          <p class="text-slate-300">
+            <strong>Fair Play</strong> menuntut pemain bukan sahaja mahir merampas bola, tetapi juga memiliki kematangan emosi dan sikap menghormati keselamatan orang lain.
+          </p>
+          <ul class="space-y-2.5 list-disc pl-5 text-slate-200">
+            <li><strong>Empati (Prihatin):</strong> Sentiasa membayangkan kesan kesakitan jika melakukan terjahan berbahaya terhadap kawan.</li>
+            <li><strong>Kawalan Emosi:</strong> Tidak mudah marah atau melakukan terjahan lewat akibat kecewa kehilangan bola.</li>
+            <li><strong>Hormat-menghormati:</strong> Beri sokongan positif, minta maaf dengan ikhlas jika tersentuh, dan bantu rakan bangun.</li>
+            <li><strong>Berhenti apabila ada yang cedera:</strong> Tendang bola keluar dan segera panggil guru.</li>
+            <li><strong>Bersalaman selepas bermain:</strong> Kekalkan persahabatan dan semangat kesukanan sejati selepas wisel penamat.</li>
+          </ul>
+        `
+      }
+    };
+
+    const detailModal = document.getElementById('detail-modal');
+    const guideModal = document.getElementById('guide-modal');
+
+    function openDetailModal(type) {
+      const data = cardDetails[type];
+      document.getElementById('detail-title').textContent = data.title;
+      document.getElementById('detail-header').className = `p-5 flex items-center justify-between border-b border-slate-800 ${data.headerClass}`;
+      document.getElementById('detail-body').innerHTML = data.html;
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openMainGuideModal() {
+      guideModal.classList.remove('hidden');
+      guideModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMainGuideModal() {
+      guideModal.classList.add('hidden');
+      guideModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal jika klik di luar kawasan kotak
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal) closeMainGuideModal();
+    });
+
+    // Tukar tab dalam modal utama
+    function switchModalTab(tabName) {
+      const stepsTab = document.getElementById('tab-content-steps');
+      const quizTab = document.getElementById('tab-content-quiz');
+      const stepsBtn = document.getElementById('tab-btn-steps');
+      const quizBtn = document.getElementById('tab-btn-quiz');
+
+      if (tabName === 'steps') {
+        stepsTab.classList.remove('hidden');
+        quizTab.classList.add('hidden');
+        stepsBtn.classList.add('border-[#d9f99d]', 'text-[#d9f99d]');
+        stepsBtn.classList.remove('border-transparent', 'text-slate-400');
+        quizBtn.classList.remove('border-[#d9f99d]', 'text-[#d9f99d]');
+        quizBtn.classList.add('border-transparent', 'text-slate-400');
+      } else {
+        stepsTab.classList.add('hidden');
+        quizTab.classList.remove('hidden');
+        quizBtn.classList.add('border-[#d9f99d]', 'text-[#d9f99d]');
+        quizBtn.classList.remove('border-transparent', 'text-slate-400');
+        stepsBtn.classList.remove('border-[#d9f99d]', 'text-[#d9f99d]');
+        stepsBtn.classList.add('border-transparent', 'text-slate-400');
+        loadQuestion();
+      }
+    }
+
+    // Data Kuiz Situasi
+    const quizData = [
+      {
+        question: 'Seorang murid menggelongsor dari belakang dengan tapak kasut (studs) ke atas untuk menghentikan kawan.',
+        answer: 'bahaya',
+        explanation: 'Terjahan dari belakang dengan kaki tinggi sangat berbahaya dan berisiko mencederakan buku lali kawan.'
+      },
+      {
+        question: 'Murid merendahkan badan, fokus pada bola, lalu menolak bola menggunakan bahagian dalam kaki tanpa menyentuh kaki lawan.',
+        answer: 'selamat',
+        explanation: 'Tepat! Ini teknik block tackle yang bersih, terkawal, dan menyasarkan bola dahulu.'
+      },
+      {
+        question: 'Bola sudah dihantar jauh, tetapi pemain pertahanan tetap meneruskan terjahan laju ke kaki pihak lawan.',
+        answer: 'bahaya',
+        explanation: 'Terjahan lewat boleh menyebabkan kecederaan serius dan melanggar semangat Fair Play.'
+      },
+      {
+        question: 'Dua murid berlari seiring mengejar bola dan bersentuhan bahu secara lembut tanpa menolak dengan tangan.',
+        answer: 'selamat',
+        explanation: 'Benar! Laga bahu terkawal (shoulder-to-shoulder) adalah sah dan selamat.'
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      if (currentQuestionIndex >= quizData.length) {
+        showQuizResult();
+        return;
+      }
+
+      answered = false;
+      const q = quizData[currentQuestionIndex];
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      document.getElementById('quiz-question').textContent = q.question;
+      document.getElementById('quiz-progress').textContent = `Soalan ${currentQuestionIndex + 1} daripada ${quizData.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${score}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+      document.getElementById('quiz-options').classList.remove('opacity-50', 'pointer-events-none');
+    }
+
+    function answerQuiz(userChoice) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentQuestionIndex];
+      const isCorrect = userChoice === q.answer;
+      if (isCorrect) score++;
+
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${score}`;
+      document.getElementById('quiz-options').classList.add('opacity-50', 'pointer-events-none');
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('hidden');
+
+      if (isCorrect) {
+        feedbackEl.className = 'rounded-xl p-4 text-xs sm:text-sm leading-relaxed border bg-emerald-950/80 border-emerald-500 text-emerald-100';
+        feedbackEl.innerHTML = `<strong>Jawapan Tepat!</strong><br>${q.explanation}`;
+      } else {
+        feedbackEl.className = 'rounded-xl p-4 text-xs sm:text-sm leading-relaxed border bg-red-950/80 border-red-500 text-red-100';
+        feedbackEl.innerHTML = `<strong>Kurang Tepat!</strong><br>${q.explanation}`;
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = (currentQuestionIndex === quizData.length - 1) ? 'Lihat Keputusan →' : 'Soalan Seterusnya →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      loadQuestion();
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active-area').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.remove('hidden');
+      document.getElementById('quiz-final-score').textContent = `Skor Anda: ${score} / ${quizData.length}`;
+
+      const msgEl = document.getElementById('quiz-final-message');
+      if (score === quizData.length) {
+        msgEl.textContent = 'Cemerlang! Anda sedia membimbing murid membezakan takel yang selamat dan bahaya di padang.';
+      } else if (score >= 2) {
+        msgEl.textContent = 'Bagus! Ulang kaji kad Takel Bahaya & Takel Selamat untuk memantapkan lagi kefahaman murid.';
+      } else {
+        msgEl.textContent = 'Jangan risau! Sila semak semula panduan ansur maju dan cuba lagi.';
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      loadQuestion();
+    }
+  </script>
+</body>
+</html>
